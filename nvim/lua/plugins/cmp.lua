@@ -5,8 +5,6 @@ return {
          "hrsh7th/cmp-buffer",
          "hrsh7th/cmp-path",
          "hrsh7th/cmp-cmdline",
-         "petertriho/cmp-git",
-         "nvim-lua/plenary.nvim",
       },
 
       config = function()
@@ -31,7 +29,6 @@ return {
             })
          })
          -- Set configuration for specific filetype.
-         require("cmp_git").setup()
          cmp.setup.filetype('gitcommit', {
             sources = cmp.config.sources({
                { name = 'git' },

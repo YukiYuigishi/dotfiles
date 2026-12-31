@@ -1,10 +1,7 @@
 [user]
 	email = me@yuigishi.dev
-	name = Yuki Yuigishi
-	signingkey = 3E9F9DF813C947BD
-
-
-
+	name = Nobuyuki Ishii
+	signingkey = C0FDD61533D2AB0D
 
 [core]
 	editor = nvim
@@ -15,3 +12,6 @@
 [alias]
     graph = log --graph --date-order -C -M --pretty=format:\"<%h> %ad [%an] %Cgreen%d%Creset %s\" --all --date=short
     conf = "!rg -n --no-heading '^(<<<<<<<|========|>>>>>>>)' ."
+[ghq]
+    root = /Users/yuki/src
+    user = YukiYuigishi

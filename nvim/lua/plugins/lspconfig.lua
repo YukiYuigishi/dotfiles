@@ -23,7 +23,6 @@ return {
                })
             end,
          })
-         vim.lsp.enable("gopls")
       end,
    },
    {

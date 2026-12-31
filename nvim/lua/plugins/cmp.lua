@@ -5,19 +5,16 @@ return {
          "hrsh7th/cmp-buffer",
          "hrsh7th/cmp-path",
          "hrsh7th/cmp-cmdline",
-         "hrsh7th/vim-vsnip",
-         "petertriho/cmp-git", 
+         "petertriho/cmp-git",
          "nvim-lua/plenary.nvim",
-         "onsails/lspkind.nvim"
       },
 
       config = function()
-         --  snippet complete
          local cmp = require('cmp')
          cmp.setup({
             snippet = {
                expand = function(args)
-                  vim.fn["vsnip#anonymous"](args.body)
+                  vim.snippet.expand(args.body)
                end,
             },
             mapping = cmp.mapping.preset.insert({
@@ -29,15 +26,15 @@ return {
             }),
             sources = cmp.config.sources({
                { name = 'nvim_lsp' },
-               { name = 'vsnip' },
             }, {
                { name = 'buffer' }
             })
          })
          -- Set configuration for specific filetype.
+         require("cmp_git").setup()
          cmp.setup.filetype('gitcommit', {
             sources = cmp.config.sources({
-               { name = 'cmp_git' },
+               { name = 'git' },
             }, {
                { name = 'buffer' },
             })
